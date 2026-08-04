@@ -11,14 +11,11 @@ export default function Hero() {
         </h1>
         <p className="text-gray-400 text-base max-w-md mb-7 leading-relaxed">
           Full Stack Developer & AI enthusiast. B.Tech ECE student at IIIT Bhagalpur,
-          building real-world web apps with modern stacks. Actively seeking SDE roles at startups.
+          building real-world web apps with modern stacks. Actively seeking SDE and AI roles.
         </p>
         <div className="flex flex-wrap gap-2 mb-8">
           <span className="bg-purple-900/40 border border-purple-600 text-purple-300 text-xs font-semibold px-4 py-1.5 rounded-full">
-            Available for SDE / Internship
-          </span>
-          <span className="bg-white/5 border border-white/10 text-gray-400 text-xs px-4 py-1.5 rounded-full">
-            IIIT Bhagalpur
+            Available for SDE / AI Interships
           </span>
           <span className="bg-white/5 border border-white/10 text-gray-400 text-xs px-4 py-1.5 rounded-full">
             ECE '27

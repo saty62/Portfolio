@@ -12,7 +12,7 @@ export function About() {
             to create scalable, production-ready applications.
           </p>
           <div className="flex gap-6 mt-5">
-            {[['500+','DSA Problems'],['2★','CodeChef'],['1544','Max Rating']].map(([n,l])=>(
+            {[['500+','DSA Problems'],['3★','CodeChef'],['1605','Max Rating']].map(([n,l])=>(
               <div key={l} className="text-center">
                 <div className="font-display font-bold text-2xl text-cyan-400">{n}</div>
                 <div className="text-xs text-gray-500 mt-1">{l}</div>
@@ -128,7 +128,7 @@ export function Education() {
         </div>
         <div className="text-right">
           <div className="font-display font-bold text-3xl text-purple-400">2027</div>
-          <div className="text-sm text-gray-500 mt-1">CGPA: 7.30</div>
+          <div className="text-sm text-gray-500 mt-1">CGPA: 7.4</div>
         </div>
       </div>
     </section>

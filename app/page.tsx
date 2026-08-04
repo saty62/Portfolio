@@ -16,9 +16,6 @@ export default function Home() {
         <Leadership />
         <Education />
         <Contact />
-        <footer className="py-8 text-center text-sm text-gray-500 border-t border-white/10 mt-0">
-          Built with Next.js &amp; Tailwind CSS · Priyadarshan Satyam Bharti © 2025 · IIIT Bhagalpur
-        </footer>
       </div>
     </main>
   )

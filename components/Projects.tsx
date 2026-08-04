@@ -1,9 +1,9 @@
 const projects = [
   {
     name: 'AI-Powered Code Editor',
-    period: 'Coming Soon',
+    period: 'apr-2026 – May 2026',
     github: 'https://github.com/saty62/AI-Powered-Code-Editor',
-    live: null,
+    live: 'https://pr-bot-review.vercel.app/',
     desc: 'Full-stack AI-powered online IDE enabling users to write, execute, and manage code directly in the browser — no local setup required.',
     bullets: [
       'Integrated Monaco Editor with syntax highlighting, multi-file support, template selection, playground, and file explorer',
@@ -13,19 +13,27 @@ const projects = [
     ],
     stack: ['Next.js', 'TypeScript', 'React.js', 'Tailwind CSS', 'MongoDB', 'Prisma', 'NextAuth.js', 'Monaco Editor', 'WebContainers', 'Ollama'],
   },
-  {
-    name: 'EV Smart Management System',
-    period: 'Jan 2026 – Mar 2026',
-    github: 'https://github.com/saty62',
-    live: null,
-    desc: 'Smart EV management platform for monitoring charging stations, vehicle status, and energy consumption in real time.',
-    bullets: [
-      'EV charging slot booking, charging history tracking, and battery management',
-      'Secure REST APIs integrated with React frontend for seamless data communication',
-      'MongoDB for user profiles, vehicle info, charging sessions, and analytics data',
-    ],
-    stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
-  },
+{
+  name: 'AI PR Review Generator',
+  period: 'Jun 2026 – July 2026',
+  github: 'https://github.com/saty62/PR-BOT-REVIEW',
+  live: 'https://pr-bot-review.vercel.app/',
+  desc: 'Production-grade AI-powered backend system that automatically reviews GitHub Pull Requests using an event-driven architecture and posts intelligent code review feedback.',
+  bullets: [
+    'Integrated GitHub Webhooks with BullMQ and Redis to process pull request review jobs asynchronously',
+    'Built scalable background workers using Node.js and Gemini AI to analyze code changes and generate automated review comments',
+    'Designed a fault-tolerant queue-based architecture with Docker for reliable, scalable, and production-ready backend deployment',
+  ],
+  stack: [
+    'Node.js',
+    'Express.js',
+    'BullMQ',
+    'Redis',
+    'Google Gemini API',
+    'GitHub Webhooks',
+    'Docker'
+  ],
+},
   {
     name: 'Project Management System',
     period: 'Oct 2025 – Dec 2025',
