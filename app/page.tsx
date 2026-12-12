@@ -6,12 +6,12 @@ import Nav from '@/components/Nav'
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#0a0a0f] text-white">
-      <div className="max-w-4xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-6">
         <Nav />
         <Hero />
+        <Projects />
         <About />
         <Skills />
-        <Projects />
         <Achievements />
         <Leadership />
         <Education />

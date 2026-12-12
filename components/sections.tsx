@@ -3,7 +3,7 @@ export function About() {
     <section id="about" className="py-16 section-border">
       <p className="text-xs font-semibold tracking-widest text-purple-400 uppercase mb-3">About</p>
       <h2 className="font-display font-bold text-3xl mb-8">Who I am</h2>
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid sm:grid-cols-2 gap-6">
         <div className="card">
           <h3 className="text-xs font-semibold tracking-widest text-gray-500 uppercase mb-3">Background</h3>
           <p className="text-sm leading-relaxed">
@@ -39,7 +39,7 @@ const skillGroups = [
   { label: 'Frontend', tags: ['React.js', 'Next.js', 'Tailwind CSS', 'Redux', 'Socket.IO', 'Monaco Editor'] },
   { label: 'Backend', tags: ['Node.js', 'Express.js', 'REST APIs', 'JWT', 'WebContainers', 'NextAuth'] },
   { label: 'Database & Tools', tags: ['MongoDB', 'MySQL', 'Prisma ORM', 'Git/GitHub', 'Postman', 'Linux', 'Cloudinary'] },
-  { label: 'AI & GenAI', tags: ['OpenAI API', 'Ollama', 'Gen AI', 'AI Integration'] },
+  { label: 'AI & GenAI', tags: ['OpenAI API', 'Ollama', 'LangGraph', 'FAISS', 'Groq', 'scikit-learn'] },
   { label: 'Core CS', tags: ['DSA', 'System Design', 'OOP', 'DBMS', 'OS', 'CN', 'CI/CD'] },
 ]
 
@@ -48,7 +48,7 @@ export function Skills() {
     <section id="skills" className="py-16 section-border">
       <p className="text-xs font-semibold tracking-widest text-purple-400 uppercase mb-3">Skills</p>
       <h2 className="font-display font-bold text-3xl mb-8">Tech stack</h2>
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {skillGroups.map(g => (
           <div key={g.label} className="bg-[#13131a] border border-white/10 rounded-xl p-5">
             <h3 className="text-xs font-semibold tracking-widest text-gray-500 uppercase mb-3">{g.label}</h3>
@@ -74,7 +74,7 @@ export function Achievements() {
     <section id="achievements" className="py-16 section-border">
       <p className="text-xs font-semibold tracking-widest text-purple-400 uppercase mb-3">Achievements</p>
       <h2 className="font-display font-bold text-3xl mb-8">Honors & recognition</h2>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid sm:grid-cols-2 gap-4">
         {achievements.map(a => (
           <div key={a.title} className={`flex gap-4 items-start bg-[#13131a] border ${a.color} rounded-xl p-5`}>
             <div className="text-2xl">{a.icon}</div>
@@ -101,7 +101,7 @@ export function Leadership() {
       <h2 className="font-display font-bold text-3xl mb-8">Experience</h2>
       <div className="flex flex-col gap-4">
         {leadership.map(l => (
-          <div key={l.role} className="card flex justify-between items-start gap-4">
+          <div key={l.role} className="card flex flex-wrap justify-between items-start gap-4">
             <div>
               <h3 className="font-semibold text-base mb-1">{l.role}</h3>
               <div className="text-cyan-400 text-sm mb-2">{l.org}</div>
@@ -120,7 +120,7 @@ export function Education() {
     <section className="py-16 section-border">
       <p className="text-xs font-semibold tracking-widest text-purple-400 uppercase mb-3">Education</p>
       <h2 className="font-display font-bold text-3xl mb-8">Academic background</h2>
-      <div className="card flex justify-between items-center gap-4">
+      <div className="card flex flex-wrap justify-between items-center gap-4">
         <div>
           <h3 className="font-semibold text-base mb-1">Indian Institute of Information Technology, Bhagalpur</h3>
           <div className="text-gray-400 text-sm">Bachelor of Technology — Electronics and Communication Engineering</div>
@@ -147,7 +147,7 @@ export function Contact() {
     <section id="contact" className="py-16 section-border">
       <p className="text-xs font-semibold tracking-widest text-purple-400 uppercase mb-3">Contact</p>
       <h2 className="font-display font-bold text-3xl mb-8">Let's connect</h2>
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {contacts.map(c => (
           <a
             key={c.label}

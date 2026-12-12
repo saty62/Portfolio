@@ -1,104 +1,87 @@
+'use client'
+
+import { useState } from 'react'
+
 const projects = [
   {
-    name: 'AI-Powered Code Editor',
-    period: 'apr-2026 – May 2026',
-    github: 'https://github.com/saty62/AI-Powered-Code-Editor',
-    live: 'https://pr-bot-review.vercel.app/',
-    desc: 'Full-stack AI-powered online IDE enabling users to write, execute, and manage code directly in the browser — no local setup required.',
-    bullets: [
-      'Integrated Monaco Editor with syntax highlighting, multi-file support, template selection, playground, and file explorer',
-      'WebContainers to run & preview apps entirely in the browser, providing a local-like coding experience',
-      'AI-assisted coding modules using Ollama for intelligent coding assistance',
-      'Secure auth via NextAuth.js, JWT, Google OAuth, GitHub OAuth + Prisma ORM + MongoDB',
-    ],
-    stack: ['Next.js', 'TypeScript', 'React.js', 'Tailwind CSS', 'MongoDB', 'Prisma', 'NextAuth.js', 'Monaco Editor', 'WebContainers', 'Ollama'],
+    name: 'Respiratory Sound Classifier', area: 'Applied AI', type: 'ECE minor project',
+    repo: 'Health-Detection', stack: ['Python', 'FastAPI', 'React'],
+    summary: 'Can a five-second lung recording distinguish healthy, asthma and COPD samples? This minor project connects signal processing, model evaluation and a web interface.',
+    steps: ['Audio', 'Fourier features', 'Classifier'],
+    detail: 'The pipeline resamples recordings to 4 kHz and splits them into five-second windows. It extracts statistics from frequency bands and compares SVM, k-nearest neighbours and random forest models. Grouping clips by recording or patient during evaluation helps prevent the same source appearing on both sides of a split.',
   },
-{
-  name: 'AI PR Review Generator',
-  period: 'Jun 2026 – July 2026',
-  github: 'https://github.com/saty62/PR-BOT-REVIEW',
-  live: 'https://pr-bot-review.vercel.app/',
-  desc: 'Production-grade AI-powered backend system that automatically reviews GitHub Pull Requests using an event-driven architecture and posts intelligent code review feedback.',
-  bullets: [
-    'Integrated GitHub Webhooks with BullMQ and Redis to process pull request review jobs asynchronously',
-    'Built scalable background workers using Node.js and Gemini AI to analyze code changes and generate automated review comments',
-    'Designed a fault-tolerant queue-based architecture with Docker for reliable, scalable, and production-ready backend deployment',
-  ],
-  stack: [
-    'Node.js',
-    'Express.js',
-    'BullMQ',
-    'Redis',
-    'Google Gemini API',
-    'GitHub Webhooks',
-    'Docker'
-  ],
-},
   {
-    name: 'Project Management System',
-    period: 'Oct 2025 – Dec 2025',
-    github: 'https://github.com/saty62',
-    live: null,
-    desc: 'Scalable RESTful backend with role-based access control for project, task, and team management.',
-    bullets: [
-      'JWT authentication, refresh tokens, email verification, and password reset',
-      'APIs for project, task, subtask, and note management with permission enforcement',
-      'Secure file uploads and modular middleware architecture',
-    ],
-    stack: ['Node.js', 'Express.js', 'MongoDB', 'JWT', 'REST APIs'],
+    name: 'AI Helper', area: 'Applied AI', type: 'Agentic college assistant',
+    repo: 'AI-Helper', stack: ['LangGraph', 'FAISS', 'Groq', 'Streamlit'],
+    summary: 'Students can ask a question in plain English. A routing step decides whether to search the academic handbook, look up the fee schedule or answer a general question.',
+    steps: ['Question', 'Route', 'Retrieve & answer'],
+    detail: 'LangGraph selects the workflow. For a document question, FAISS retrieves the three most relevant passages from the selected PDF using sentence embeddings. The answer step sends those passages and the student’s programme to a Groq-hosted model.',
+  },
+  {
+    name: 'AI PR Review Generator', area: 'Developer tools', type: 'Event-driven backend',
+    repo: 'PR-BOT-REVIEW', stack: ['Node.js', 'Redis', 'BullMQ', 'Docker'],
+    summary: 'A GitHub pull request triggers a background review. The worker analyses the code changes and posts feedback back to the pull request.',
+    steps: ['Webhook', 'Job queue', 'Review'],
+    detail: 'The webhook handler hands work to a Redis-backed BullMQ queue so it can acknowledge GitHub before model inference finishes. Workers process the diff asynchronously and retry failed jobs.',
+  },
+  {
+    name: 'AI-Powered Code Editor', area: 'Developer tools', type: 'Browser-based IDE',
+    repo: 'AI-Powered-Code-Editor', stack: ['Next.js', 'Monaco', 'WebContainers', 'Ollama'],
+    summary: 'An in-browser workspace for editing multiple files, running a project and previewing the result alongside the code.',
+    steps: ['Edit', 'Run', 'Preview'],
+    detail: 'Monaco handles editing while WebContainers run the project inside the browser. A file explorer and starter templates support multi-file projects, and an Ollama integration provides coding assistance.',
   },
 ]
 
+const routes = [
+  { label: 'Attendance', question: 'What is the minimum attendance requirement?', path: 'Academic handbook → retrieve three passages → generate answer' },
+  { label: 'Late fees', question: 'Is there a charge for paying fees late?', path: 'Fee schedule → retrieve three passages → generate answer' },
+  { label: 'Greeting', question: 'Hi, what can you help me with?', path: 'General conversation → generate answer directly' },
+]
+
+function RoutingExample() {
+  const [choice, setChoice] = useState(0)
+  return (
+    <div className="my-4 rounded-lg border border-white/10 bg-black/20 p-4">
+      <h4 className="text-sm font-semibold">Explore an example route</h4>
+      <div role="group" aria-label="Sample questions" className="flex flex-wrap gap-2 my-3">
+        {routes.map((route, i) => (
+          <button className="project-filter" aria-pressed={i === choice} key={route.label} onClick={() => setChoice(i)}>{route.label}</button>
+        ))}
+      </div>
+      <div aria-live="polite" className="text-sm">
+        <p>{routes[choice].question}</p>
+        <p className="mt-1 text-cyan-300">{routes[choice].path}</p>
+      </div>
+    </div>
+  )
+}
+
 export default function Projects() {
+  const [area, setArea] = useState('All projects')
+  const visible = projects.filter(p => area === 'All projects' || p.area === area)
   return (
     <section id="projects" className="py-16 section-border">
-      <p className="text-xs font-semibold tracking-widest text-purple-400 uppercase mb-3">Projects</p>
-      <h2 className="font-display font-bold text-3xl mb-10">What I've built</h2>
-      <div className="flex flex-col gap-6">
-        {projects.map(p => (
-          <div key={p.name} className="card hover:border-purple-600">
-            <div className="flex justify-between items-start mb-3">
-              <div>
-                <h3 className="font-display font-bold text-xl">{p.name}</h3>
-                <p className="text-xs text-gray-500 mt-1">{p.period}</p>
-              </div>
-              <div className="flex gap-2">
-                <a
-                  href={p.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg text-xs text-cyan-400 hover:border-cyan-400 transition"
-                >
-                  GitHub
-                </a>
-                {p.live ? (
-                  <a
-                    href={p.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-amber-900/30 border border-amber-600/30 px-3 py-1.5 rounded-lg text-xs text-amber-400 hover:border-amber-400 transition"
-                  >
-                    Live Demo
-                  </a>
-                ) : (
-                  <span className="bg-amber-900/20 border border-amber-600/20 px-3 py-1.5 rounded-lg text-xs text-amber-500">
-                    Live Soon
-                  </span>
-                )}
-              </div>
+      <h2 className="font-display font-bold text-4xl mb-6">Selected projects</h2>
+      <div className="flex gap-2 flex-wrap mb-6" role="group" aria-label="Filter projects">
+        {['All projects', 'Applied AI', 'Developer tools'].map(label => (
+          <button key={label} aria-pressed={area === label} className="project-filter" onClick={() => setArea(label)}>{label}</button>
+        ))}
+      </div>
+      <span role="status" className="sr-only">{visible.length} projects shown</span>
+      <div className="grid md:grid-cols-2 gap-5">
+        {visible.map(p => (
+          <article key={p.repo} className="project-card">
+            <p className="project-type">{p.type}</p>
+            <h3 className="font-display text-2xl font-bold mt-2 mb-3">{p.name}</h3>
+            <p className="text-gray-300 leading-relaxed text-sm">{p.summary}</p>
+            <ol className="flow" aria-label="Project workflow">{p.steps.map(step => <li key={step}>{step}</li>)}</ol>
+            <div className="flex gap-2 flex-wrap mb-5">{p.stack.map(s => <span className="skill-tag" key={s}>{s}</span>)}</div>
+            <details className="case-details"><summary>Implementation notes</summary><p>{p.detail}</p>{p.repo === 'AI-Helper' && <RoutingExample />}</details>
+            <div className="flex gap-5 mt-auto pt-5 text-sm font-semibold text-cyan-300">
+              <a href={'https://github.com/saty62/' + p.repo} aria-label={'View source for ' + p.name}>View source ↗</a>
             </div>
-            <p className="text-gray-400 text-sm mb-4 leading-relaxed">{p.desc}</p>
-            <ul className="mb-4 space-y-1">
-              {p.bullets.map((b, i) => (
-                <li key={i} className="text-gray-400 text-sm pl-4 relative leading-relaxed before:content-['›'] before:absolute before:left-0 before:text-purple-400">
-                  {b}
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-2">
-              {p.stack.map(t => <span key={t} className="stack-tag">{t}</span>)}
-            </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
